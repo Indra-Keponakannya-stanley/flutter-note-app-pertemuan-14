@@ -5,7 +5,10 @@ import 'note_form_page.dart';
 
 
 class NotesPage extends StatefulWidget {
+  const NotesPage({super.key});
+
 @override
+// ignore: library_private_types_in_public_api
 _NotesPageState createState() => _NotesPageState();
 }
 
@@ -30,9 +33,9 @@ loadNotes();
 @override
 Widget build(BuildContext context) {
 return Scaffold(
-appBar: AppBar(title: Text('My Notes')),
+appBar: AppBar(title: const Text('My Notes')),
 floatingActionButton: FloatingActionButton(
-child: Icon(Icons.add),
+child: const Icon(Icons.add),
 onPressed: () async {
 await Navigator.push(context, MaterialPageRoute(builder: (_) => NoteFormPage()));
 loadNotes();
@@ -46,7 +49,7 @@ return ListTile(
 title: Text(note.title),
 subtitle: Text(note.date),
 trailing: IconButton(
-icon: Icon(Icons.delete),
+icon: const Icon(Icons.delete),
 onPressed: () async {
 await NoteDatabase.instance.delete(note.id!);
 loadNotes();
